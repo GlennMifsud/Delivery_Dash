@@ -14,29 +14,46 @@ public class Driver : MonoBehaviour
         
     }
 
+    int steer, move;
     // Update is called once per frame
     void Update()
     {
         if (Keyboard.current.aKey.isPressed)
         {
-            Debug.Log("Steer to the left");
+            steer = 30;
         }
 
-        if (Keyboard.current.dKey.isPressed)
+        else if (Keyboard.current.dKey.isPressed)
         {
-            Debug.Log("Steer to the right");
+            steer = -30;
         }
+
+        else
+            steer = 0;
 
         if (Keyboard.current.wKey.isPressed)
         {
-            Debug.Log("Go forward");
+            move = -2;
         }
 
-        if (Keyboard.current.sKey.isPressed)
+        else if (Keyboard.current.sKey.isPressed)
         {
-            Debug.Log("Go back");
+            move = 2;
         }
-        transform.Rotate(0,0,steerSpeed * Time.deltaTime);
-        transform.Translate(0,moveSpeed * Time.deltaTime,0);
+
+        else
+            move = 0;
+        transform.Rotate(0,0,steer *steerSpeed * Time.deltaTime);
+        transform.Translate(0,move * moveSpeed * Time.deltaTime,0);
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        Debug.Log("Driver capsule hit an object " + collision.gameObject.name);
+    }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        Debug.Log("Driver capsule triggered an object " + collision.gameObject.name);
     }
 }
