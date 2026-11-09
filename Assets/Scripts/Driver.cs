@@ -1,3 +1,4 @@
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,6 +9,8 @@ public class Driver : MonoBehaviour
    
    [SerializeField] float moveSpeed = 0.01f;
    [SerializeField] float steerSpeed;
+
+   bool hasPackage = false;
    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -47,13 +50,36 @@ public class Driver : MonoBehaviour
         transform.Translate(0,move * moveSpeed * Time.deltaTime,0);
     }
 
+    int collected = 0;
+
     void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log("Driver capsule hit an object " + collision.gameObject.name);
+        
     }
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("Driver capsule triggered an object " + collision.gameObject.name);
+        if (collision.gameObject.CompareTag("Pickup Package"))
+        {
+            Debug.Log("Package Collected");
+            collected+=1;
+            Debug.Log(collected);
+            hasPackage = true;
+        }
+        else if(collision.gameObject.CompareTag("Monster")){
+            if (hasPackage)
+            {
+
+                collected = collected-1;
+                Debug.Log(collected);
+                Debug.Log("Package delivered");
+                hasPackage = false;
+            }
+                
+            else
+            {
+                Debug.Log("You dont have a package to give");
+            }
+        }
     }
 }
