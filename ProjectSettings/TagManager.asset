@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Pickup Package
   - Monster
+  - Coin
   layers:
   - Default
   - TransparentFX
