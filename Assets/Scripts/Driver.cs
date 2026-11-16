@@ -7,14 +7,15 @@ public class Driver : MonoBehaviour
 {
     
    
-   [SerializeField] float moveSpeed = 0.01f;
+   [SerializeField] float moveSpeed = 0.01f; //imp to use f
    [SerializeField] float steerSpeed;
+   [SerializeField] float delaySeconds = 0.3f; //imp to use f
 
    bool hasPackage = false;
    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+          
     }
 
     int steer, move;
@@ -64,6 +65,8 @@ public class Driver : MonoBehaviour
             Debug.Log("Package Collected");
             collected+=1;
             Debug.Log(collected);
+
+            Destroy(collision.gameObject); 
             hasPackage = true;
         }
         else if(collision.gameObject.CompareTag("Monster")){
