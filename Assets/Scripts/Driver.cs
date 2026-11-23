@@ -60,11 +60,13 @@ public class Driver : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Pickup Package"))
+        if (collision.gameObject.CompareTag("Pickup Package") && !hasPackage)
         {
             Debug.Log("Package Collected");
             collected+=1;
             Debug.Log(collected);
+
+            GetComponent<ParticleSystem>().Play();
 
             Destroy(collision.gameObject); 
             hasPackage = true;
@@ -76,6 +78,9 @@ public class Driver : MonoBehaviour
                 collected = collected-1;
                 Debug.Log(collected);
                 Debug.Log("Package delivered");
+
+                GetComponent<ParticleSystem>().Stop();
+
                 hasPackage = false;
             }
                 
