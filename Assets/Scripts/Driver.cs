@@ -7,10 +7,14 @@ public class Driver : MonoBehaviour
 {
     
    
-   [SerializeField] float moveSpeed = 0.01f; //imp to use f
+   [SerializeField] float regularSpeed = 5f; //imp to use f
+   [SerializeField] float currentSpeed = 5f;
    [SerializeField] float steerSpeed;
+   [SerializeField] float boostSpeed = 10f;
    [SerializeField] float delaySeconds = 0.3f; //imp to use f
-
+   
+   
+   [SerializeField]
    bool hasPackage = false;
    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -24,12 +28,12 @@ public class Driver : MonoBehaviour
     {
         if (Keyboard.current.aKey.isPressed)
         {
-            steer = 30;
+            steer = 1;
         }
 
         else if (Keyboard.current.dKey.isPressed)
         {
-            steer = -30;
+            steer = -1;
         }
 
         else
@@ -37,18 +41,18 @@ public class Driver : MonoBehaviour
 
         if (Keyboard.current.wKey.isPressed)
         {
-            move = -2;
+            move = 2;
         }
 
         else if (Keyboard.current.sKey.isPressed)
         {
-            move = 2;
+            move = -2;
         }
 
         else
             move = 0;
         transform.Rotate(0,0,steer *steerSpeed * Time.deltaTime);
-        transform.Translate(0,move * moveSpeed * Time.deltaTime,0);
+        transform.Translate(0,move * currentSpeed * Time.deltaTime,0);
     }
 
     int collected = 0;
@@ -71,17 +75,17 @@ public class Driver : MonoBehaviour
             Destroy(collision.gameObject); 
             hasPackage = true;
         }
-        else if(collision.gameObject.CompareTag("Monster")){
+        else if(collision.gameObject.CompareTag("Customer")){
             if (hasPackage)
             {
 
                 collected = collected-1;
                 Debug.Log(collected);
                 Debug.Log("Package delivered");
-
+                hasPackage = false;
                 GetComponent<ParticleSystem>().Stop();
 
-                hasPackage = false;
+                
             }
                 
             else
@@ -89,5 +93,20 @@ public class Driver : MonoBehaviour
                 Debug.Log("You dont have a package to give");
             }
         }
+
+        else if(collision.gameObject.CompareTag("Boost"))
+        {
+            Debug.Log("Boosted speed");
+            currentSpeed = boostSpeed;
+            Destroy(collision.gameObject);
+        }
+
+        else if(collision.gameObject.CompareTag("Bump"))
+        {
+            Debug.Log("Slowed down");
+            currentSpeed = regularSpeed;
+            Destroy(collision.gameObject);
+        }
+
     }
 }
