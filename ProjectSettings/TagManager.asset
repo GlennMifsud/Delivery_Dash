@@ -8,6 +8,8 @@ TagManager:
   - Monster
   - Coin
   - Customer
+  - Boost
+  - Bump
   layers:
   - Default
   - TransparentFX
