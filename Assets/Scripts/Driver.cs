@@ -7,19 +7,21 @@ public class Driver : MonoBehaviour
 {
     
    
-   [SerializeField] float regularSpeed = 5f; //imp to use f
-   [SerializeField] float currentSpeed = 5f;
-   [SerializeField] float steerSpeed;
-   [SerializeField] float boostSpeed = 10f;
-   [SerializeField] float delaySeconds = 0.3f; //imp to use f
-   
-   
-   [SerializeField]
+    [SerializeField] float regularSpeed = 5f; //imp to use f
+    [SerializeField] float currentSpeed = 5f;
+    [SerializeField] float steerSpeed;
+    [SerializeField] float boostSpeed = 10f;
+    [SerializeField] float delaySeconds = 0.3f; //imp to use f
+    [SerializeField] TMP_Text boostText;
+    [SerializeField] TMP_Text pickupText;
+    [SerializeField] TMP_Text counter;
+    //[SerializeField] int counter = 0;
    bool hasPackage = false;
    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-          
+          boostText.gameObject.SetActive(false);
+          pickupText.gameObject.SetActive(false);
     }
 
     int steer, move;
@@ -59,16 +61,25 @@ public class Driver : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        
+        if (collision.gameObject.CompareTag("Bump"))
+        {
+            boostText.gameObject.SetActive(false);
+            Debug.Log("Slowed down");
+            currentSpeed = regularSpeed;
+            Destroy(collision.gameObject);
+        } 
     }
 
     void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Pickup Package") && !hasPackage)
         {
+            pickupText.gameObject.SetActive(true);
             Debug.Log("Package Collected");
             collected+=1;
             Debug.Log(collected);
+            //counter++;
+            //Debug.Log("You have collected " + counter + " items");
 
             GetComponent<ParticleSystem>().Play();
 
@@ -79,6 +90,7 @@ public class Driver : MonoBehaviour
             if (hasPackage)
             {
 
+                pickupText.gameObject.SetActive(false);
                 collected = collected-1;
                 Debug.Log(collected);
                 Debug.Log("Package delivered");
@@ -96,16 +108,16 @@ public class Driver : MonoBehaviour
 
         else if(collision.gameObject.CompareTag("Boost"))
         {
+            boostText.gameObject.SetActive(true);
             Debug.Log("Boosted speed");
             currentSpeed = boostSpeed;
             Destroy(collision.gameObject);
         }
 
-        else if(collision.gameObject.CompareTag("Bump"))
+        else 
         {
-            Debug.Log("Slowed down");
-            currentSpeed = regularSpeed;
-            Destroy(collision.gameObject);
+            
+           
         }
 
     }
