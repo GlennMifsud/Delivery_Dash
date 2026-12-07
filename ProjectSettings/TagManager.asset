@@ -10,6 +10,9 @@ TagManager:
   - Customer
   - Boost
   - Bump
+  - Customer 10
+  - Customer 20
+  - Customer 30
   layers:
   - Default
   - TransparentFX

@@ -15,13 +15,20 @@ public class Driver : MonoBehaviour
     [SerializeField] TMP_Text boostText;
     [SerializeField] TMP_Text pickupText;
     [SerializeField] TMP_Text counter;
-    //[SerializeField] int counter = 0;
-   bool hasPackage = false;
+    [SerializeField] TMP_Text score;
+    
+    int totalItemscollected = 0;
+    const int maxItems = 6;
+    bool hasPackage = false;
+
+    int points = 0;
    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-          boostText.gameObject.SetActive(false);
-          pickupText.gameObject.SetActive(false);
+        boostText.gameObject.SetActive(false);
+        pickupText.gameObject.SetActive(false);
+        counter.SetText("Collected 0 / " + maxItems);
+        score.SetText("Score: 0");
     }
 
     int steer, move;
@@ -72,39 +79,85 @@ public class Driver : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+
         if (collision.gameObject.CompareTag("Pickup Package") && !hasPackage)
         {
             pickupText.gameObject.SetActive(true);
             Debug.Log("Package Collected");
             collected+=1;
             Debug.Log(collected);
-            //counter++;
-            //Debug.Log("You have collected " + counter + " items");
+            totalItemscollected++;
+            counter.SetText("Counter " + totalItemscollected + " / " + maxItems);
 
+            
             GetComponent<ParticleSystem>().Play();
 
             Destroy(collision.gameObject); 
             hasPackage = true;
         }
-        else if(collision.gameObject.CompareTag("Customer")){
+        else if(collision.gameObject.CompareTag("Customer 10")){
             if (hasPackage)
             {
-
                 pickupText.gameObject.SetActive(false);
                 collected = collected-1;
                 Debug.Log(collected);
                 Debug.Log("Package delivered");
                 hasPackage = false;
                 GetComponent<ParticleSystem>().Stop();
-
-                
+                points = points + 10;
+                score.SetText("Points: " + points);
             }
-                
+
+            else
+            {
+                Debug.Log("You dont have a package to give");
+            }
+        } 
+
+        else if(collision.gameObject.CompareTag("Customer 20"))
+        { 
+            
+            if (hasPackage)
+            {
+                pickupText.gameObject.SetActive(false);
+                collected = collected-1;
+                Debug.Log(collected);
+                Debug.Log("Package delivered");
+                hasPackage = false;
+                GetComponent<ParticleSystem>().Stop();
+                points = points + 20;
+                score.SetText("Points: " + points);
+            }
+
             else
             {
                 Debug.Log("You dont have a package to give");
             }
         }
+
+        else if(collision.gameObject.CompareTag("Customer 30"))
+        { 
+            Debug.Log(collision.gameObject.tag);
+            if (hasPackage)
+            {
+                pickupText.gameObject.SetActive(false);
+                collected = collected-1;
+                Debug.Log(collected);
+                Debug.Log("Package delivered");
+                hasPackage = false;
+                GetComponent<ParticleSystem>().Stop();
+                points = points + 30;
+                score.SetText("Points: " + points);
+            }
+
+            else
+            {
+                Debug.Log("You dont have a package to give");
+            }
+        }
+                
+        
+        
 
         else if(collision.gameObject.CompareTag("Boost"))
         {
@@ -114,11 +167,6 @@ public class Driver : MonoBehaviour
             Destroy(collision.gameObject);
         }
 
-        else 
-        {
-            
-           
-        }
-
+    
     }
 }
