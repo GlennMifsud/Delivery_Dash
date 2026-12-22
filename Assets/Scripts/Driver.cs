@@ -16,9 +16,13 @@ public class Driver : MonoBehaviour
     [SerializeField] TMP_Text pickupText;
     [SerializeField] TMP_Text counter;
     [SerializeField] TMP_Text score;
+    [SerializeField] AudioClip pickupSFX;
+    [SerializeField] float pickupVol = 0.5f;
+    [SerializeField] AudioClip deliverySFX;
+    [SerializeField] float deliverVol = 0.5f;
     
     int totalItemscollected = 0;
-    const int maxItems = 6;
+    const int maxItems = 7;
     bool hasPackage = false;
 
     int points = 0;
@@ -82,7 +86,7 @@ public class Driver : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Pickup Package") && !hasPackage)
         {
-            pickupText.gameObject.SetActive(true);
+            pickupText.gameObject.SetActive(true); //this shows the text in the top right corner
             Debug.Log("Package Collected");
             collected+=1;
             Debug.Log(collected);
@@ -91,6 +95,7 @@ public class Driver : MonoBehaviour
 
             
             GetComponent<ParticleSystem>().Play();
+            AudioSource.PlayClipAtPoint(pickupSFX, collision.gameObject.transform.position, pickupVol);
 
             Destroy(collision.gameObject); 
             hasPackage = true;
@@ -104,6 +109,7 @@ public class Driver : MonoBehaviour
                 Debug.Log("Package delivered");
                 hasPackage = false;
                 GetComponent<ParticleSystem>().Stop();
+                AudioSource.PlayClipAtPoint(deliverySFX, collision.gameObject.transform.position, deliverVol);
                 points = points + 10;
                 score.SetText("Points: " + points);
             }
