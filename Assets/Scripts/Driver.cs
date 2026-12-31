@@ -16,6 +16,7 @@ public class Driver : MonoBehaviour
     [SerializeField] TMP_Text pickupText;
     [SerializeField] TMP_Text counter;
     [SerializeField] TMP_Text score;
+    [SerializeField] TMP_Text HealthText;
     [SerializeField] AudioClip pickupSFX;
     [SerializeField] float pickupVol = 0.5f;
     [SerializeField] AudioClip deliverySFX;
@@ -24,6 +25,7 @@ public class Driver : MonoBehaviour
     int totalItemscollected = 0;
     const int maxItems = 7;
     bool hasPackage = false;
+    int health = 100;
 
     int points = 0;
    // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -33,6 +35,7 @@ public class Driver : MonoBehaviour
         pickupText.gameObject.SetActive(false);
         counter.SetText("Collected 0 / " + maxItems);
         score.SetText("Score: 0");
+        HealthText.SetText("Health: " + health);
     }
 
     int steer, move;
@@ -78,6 +81,13 @@ public class Driver : MonoBehaviour
             Debug.Log("Slowed down");
             currentSpeed = regularSpeed;
             Destroy(collision.gameObject);
+            health = health - 20;
+            HealthText.SetText("Health: " + health);
+
+            if(health <= 0)
+            {
+                Object.FindAnyObjectByType<GameManager>().TriggerGameOver();
+            }
         } 
     }
 
